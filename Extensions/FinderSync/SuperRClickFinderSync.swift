@@ -19,6 +19,7 @@ public final class SuperRClickFinderSync: FIFinderSync {
     public override init() {
         super.init()
         configureMonitoredDirectories()
+        observeVolumeChanges()
         let controller = FIFinderSyncController.default()
         let dirs = controller.directoryURLs.map(\.path).joined(separator: "\n  ")
         let msg = "[SuperRClickFinderSync] init at \(Date())\nMonitored directories:\n  \(dirs)"
@@ -112,10 +113,40 @@ public final class SuperRClickFinderSync: FIFinderSync {
 
     private func configureMonitoredDirectories() {
         let controller = FIFinderSyncController.default()
-        // Global mode: always monitor entire home directory, no user config needed
-        let home = RealUserDirectories.homeDirectory()
-        controller.directoryURLs = [home]
-        debugLog("[SuperRClickFinderSync] global mode — monitoring: \(home.path)")
+        // Global mode: monitor the entire home directory plus every mounted external
+        // volume (/Volumes/*), no user config needed.
+        let roots = RealUserDirectories.finderSyncRoots()
+        let rootPaths = Set(roots.map(\.path))
+        let currentPaths = Set(controller.directoryURLs.map { $0.standardizedFileURL.path })
+        // Only reassign when the set really changed: reassigning makes Finder call
+        // begin/endObservingDirectory again for every root.
+        guard rootPaths != currentPaths else {
+            debugLog("[SuperRClickFinderSync] monitored roots unchanged: \(roots.map(\.path))")
+            return
+        }
+        controller.directoryURLs = Set(roots)
+        debugLog("[SuperRClickFinderSync] global mode — monitoring: \(roots.map(\.path))")
+    }
+
+    /// Refreshes the monitored roots when a disk, network share or disk image is
+    /// mounted, unmounted or renamed, so Finder menus follow external volumes.
+    /// Selector-based observers are removed automatically when this object is
+    /// deallocated, so no explicit removeObserver is needed.
+    private func observeVolumeChanges() {
+        let center = NSWorkspace.shared.notificationCenter
+        for name in [
+            NSWorkspace.didMountNotification,
+            NSWorkspace.didUnmountNotification,
+            NSWorkspace.didRenameVolumeNotification
+        ] {
+            center.addObserver(self, selector: #selector(volumesDidChange(_:)), name: name, object: nil)
+        }
+    }
+
+    @objc private func volumesDidChange(_ notification: Notification) {
+        let path = (notification.userInfo?[NSWorkspace.volumeURLUserInfoKey] as? URL)?.path ?? "?"
+        debugLog("[SuperRClickFinderSync] \(notification.name.rawValue): \(path)")
+        configureMonitoredDirectories()
     }
 
     private func fallbackMenu() -> NSMenu {

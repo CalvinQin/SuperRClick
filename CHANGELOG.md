@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Show Finder menus on external volumes mounted under `/Volumes` (USB disks, SD cards, network shares, disk images). The Finder extension now registers the home folder plus every mounted volume and refreshes the list on mount, unmount and rename. `/Volumes/` is added to the app and extension sandbox exceptions so file actions can write there.
+- Verified on macOS 27.0 / Apple Silicon with an ad-hoc-signed build: copy path, new file and compress on an external APFS USB disk, and the menu on a disk image mounted after the extension started. 51 core tests passed. macOS 15, Intel, network shares and volume rename remain unverified.
+
 ## 0.3.0-beta.2 - 2026-11-14
 
 - Fix community-preview ad-hoc signing to avoid incompatible Hardened Runtime library validation (issue #3); retain project hardening defaults.

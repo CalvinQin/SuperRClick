@@ -86,6 +86,7 @@
 		F84B247C452ED05C99B79FF1 /* LLMProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE8CD31E74C70C007144EC82 /* LLMProvider.swift */; };
 		F9A594C167DF4DB39EF0021B /* SharedCoreIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F141E51C50B34D1BDF59C652 /* SharedCoreIntegrationTests.swift */; };
 		FCABC163DB7CF355521E294F /* ActionContextTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5A88ED992DBAB61AD3B2B20 /* ActionContextTests.swift */; };
+		258F224F5D8938AB256EA100 /* RealUserDirectoriesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CB8F674ADD835D2891B8F5C /* RealUserDirectoriesTests.swift */; };
 		FD5292708C4BDFD625997170 /* BatchRenameDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BE7B5E15C74E38D57A01CA7 /* BatchRenameDraft.swift */; };
 		B9A14C5A67C5845937A2966D /* ReleaseVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F6FE50E6F48DD5DEE273406 /* ReleaseVersion.swift */; };
 		F6BBC021A2BE208360C0B5D6 /* GitHubUpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 522CE5497E60935CC027B094 /* GitHubUpdateService.swift */; };
@@ -243,6 +244,7 @@
 		F024A3F70B91E395A80EFC3C /* SuperRClickRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuperRClickRootView.swift; sourceTree = "<group>"; };
 		F141E51C50B34D1BDF59C652 /* SharedCoreIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedCoreIntegrationTests.swift; sourceTree = "<group>"; };
 		F5A88ED992DBAB61AD3B2B20 /* ActionContextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionContextTests.swift; sourceTree = "<group>"; };
+		7CB8F674ADD835D2891B8F5C /* RealUserDirectoriesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealUserDirectoriesTests.swift; sourceTree = "<group>"; };
 		F5D4DA8137513BC2DF7FCE46 /* TaskProgressWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskProgressWindow.swift; sourceTree = "<group>"; };
 		FB66C064CCC2893EE51B5996 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		FDA7C69B6BC579CD02F1EAE4 /* PersistenceControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceControllerTests.swift; sourceTree = "<group>"; };
@@ -471,6 +473,7 @@
 				ABDB05AD5CF71985D3A4F8D7 /* CustomActionTests.swift */,
 				C95717C34406B38463AFAC06 /* ExternalCommandCenterTests.swift */,
 				FDA7C69B6BC579CD02F1EAE4 /* PersistenceControllerTests.swift */,
+				7CB8F674ADD835D2891B8F5C /* RealUserDirectoriesTests.swift */,
 			);
 			path = Unit;
 			sourceTree = "<group>";
@@ -799,6 +802,7 @@
 				C1494F5C0B286CB618A37F86 /* CustomActionTests.swift in Sources */,
 				C5E7EA2A7D5AC1EA9177F007 /* ExternalCommandCenterTests.swift in Sources */,
 				B8F6D3F0A784CCEA5F85D501 /* PersistenceControllerTests.swift in Sources */,
+				258F224F5D8938AB256EA100 /* RealUserDirectoriesTests.swift in Sources */,
 				F9A594C167DF4DB39EF0021B /* SharedCoreIntegrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

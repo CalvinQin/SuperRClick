@@ -24,7 +24,7 @@ struct WorkspaceSettingsView: View {
             RClickLabel(L("全局覆盖模式", "Global Coverage Mode"), icon: "globe.europe.africa.fill")
                 .font(.title3.weight(.bold))
 
-            Text(L("Super RClick 已自动覆盖整个用户目录，所有 Finder 窗口中均可使用右键菜单，无需手动配置。", "Super RClick automatically covers your entire user directory. Context menus are available in all Finder windows."))
+            Text(L("Super RClick 已自动覆盖整个用户目录以及已挂载的外置磁盘（/Volumes），所有 Finder 窗口中均可使用右键菜单，无需手动配置。", "Super RClick automatically covers your entire user directory and mounted external volumes (/Volumes). Context menus are available in all Finder windows."))
                 .font(.body)
                 .foregroundStyle(.secondary)
 
@@ -50,9 +50,12 @@ struct WorkspaceSettingsView: View {
                 Image(rclick: "info.circle.fill")
                     .font(.title3)
                     .foregroundStyle(.blue)
-                Text(L("监控根目录：\(RealUserDirectories.homeDirectory().path)", "Root directory: \(RealUserDirectories.homeDirectory().path)"))
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("监控根目录：\(RealUserDirectories.homeDirectory().path)", "Root directory: \(RealUserDirectories.homeDirectory().path)"))
+                    Text(L("外置磁盘：/Volumes/*（挂载后自动加入）", "External volumes: /Volumes/* (added automatically when mounted)"))
+                }
+                .font(.caption.monospaced())
+                .foregroundStyle(.secondary)
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
